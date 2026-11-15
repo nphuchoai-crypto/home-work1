@@ -1,6 +1,5 @@
 # core: Business Logic Layer nơi chứa logic chính để tính toán (Nhà bếp làm món)
 
-
 # Câu 1: Lọc sản phẩm còn hàng (Dễ)
 def filter_available(products):
     # Lọc sản phẩm có stock > 0 và is_active = True
@@ -171,7 +170,7 @@ def normalize_name(name: str)-> str:
 def calculate_salary(hours: float, rate: float)-> float:
     if hours <= 40:
         total_salary = hours * rate 
-    elif hours > 40:
+    else: 
         total_salary = (40 * rate) + ((hours - 40) * rate * 1.5)
     return total_salary
 
