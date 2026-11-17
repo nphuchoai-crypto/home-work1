@@ -112,9 +112,10 @@ class RelatedProductsRequest(BaseModel):
     products: list[RelatedProductInput]
     limit: int = Field(..., gt=0)
 
-
-
-
-
-
-
+# Input câu 46
+class OrdersInput(BaseModel):
+    id: int
+    total: int
+class DetectAnomaliesRequest(BaseModel):
+    orders: list[OrdersInput]
+    threshold: float = Field(..., gt=0)

@@ -6,11 +6,11 @@
 from fastapi import APIRouter, HTTPException
 from typing import List
 from core.easy_services import (is_wishlisted,find_customer,normalize_name,filter_products_by_category,coupon_exists, filter_available, cart_total, cheapest_product, lastest_order, order_message, 
-                                classify_customer, active_users, lastest_order,
-                                 daily_revenue, hide_password, order_code, build_catalog, daily_report, related_products ) 
+                                classify_customer, active_users, lastest_order, 
+                                 daily_revenue, hide_password, order_code, build_catalog, daily_report, related_products, detect_anomalies ) 
 from api.schemas import (CouponInput, ProductCategoryInput, ProductInput, CartItem, ProductPriceInput, OrderStatusInput, TotalSpentInput, 
                          UserInput, Order_IDInput, TransactionInput, OrderCodeInput, NameInput, FindCustomerRequest, WishlistInput,
-                          CatalogProductInput, TransactionsInput, RelatedProductInput, RelatedProductsRequest  )
+                          CatalogProductInput, TransactionsInput, RelatedProductInput, RelatedProductsRequest, OrdersInput ,DetectAnomaliesRequest )
 
 router = APIRouter()
 
@@ -189,3 +189,13 @@ def api_related_products(request: RelatedProductsRequest):
     # Gọi hàm nghiệp vụ và trả kết quả
     related = related_products(product_id, products_list, limit)
     return related 
+
+# API câu 46: Phát hiện đơn hàng bất thường
+@router.post("/api/detect_anomalies")
+def api_detect_anomalies(request: DetectAnomaliesRequest):
+    orders_list = [o.model_dump() for o in request.orders]
+    threshold = request.threshold
+
+    # Gọi hàm nghiệp vụ và trả về kết quả
+    anomalies_orders = detect_anomalies(orders_list,threshold)
+    return anomalies_orders
