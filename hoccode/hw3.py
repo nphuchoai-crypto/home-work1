@@ -283,13 +283,13 @@ from decimal import Decimal
 from datetime import datetime
 # --- CLASS PRODUCT VÀ CLASS CUSTOMER---
 class Product:
-     def __init__(self, product_id: int, name: str, price: float):
+    def __init__(self, product_id: int, name: str, price: str):
         self.product_id = product_id
         self.name = name
         self.price = Decimal(price)
 
 class Customer:
-     def __init__(self, customer_id: int, name: str):
+    def __init__(self, customer_id: int, name: str):    
         self.customer_id = customer_id
         self.name = name
 
@@ -380,17 +380,17 @@ if __name__ == "__main__":
     product1 = Product(
         product_id=101,
         name="Đồng hồ báo thức",
-        price=399000,
+        price='399000',
     )
     product2 = Product(
         product_id=102,
         name="Bàn phím cơ",
-        price=1299000,
+        price='1299000',
     )
     product3 = Product(
         product_id=103,
         name="Tai nghe Sony WH-1000XM4",
-        price=4990000,
+        price='4990000',
     )
     # 2.Tạo đơn hàng (không giảm giá)
     order1 = Order(order_id=1001, customer=customer1)
@@ -417,57 +417,3 @@ if __name__ == "__main__":
         order2.apply_discount('150') # Áp dụng giảm giá > 100%
     except ValueError as e:
         print(e)
-
-
-
-    
-
-
-
-
-     
-        
-
-        
-    
-
-            
-
-
-
-
-            
-        
-
-            
-        
-
-
-         
-
-                                
-
-
-
-
- 
-    
-     
-           
-            
-          
-
-
-
-
-
-      
-                
-
-
-
-                
-        
-
-        
-
