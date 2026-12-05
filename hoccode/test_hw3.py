@@ -8,7 +8,7 @@ def test_calculate_total_no_discount():
     product1 = Product(
     product_id=101,
     name="Máy hút bụi",
-    price="100"    
+    price="100"   
 )
     product2 = Product(
     product_id=102,
@@ -19,7 +19,7 @@ def test_calculate_total_no_discount():
     order1 = Order(order_id= 1001, customer=customer1)
     order1.add_item(product1,2)
     order1.add_item(product2,1)
-    assert order1.calculate_total() == Decimal('250.00')
+    assert order1.calculate_total() == Decimal("250.00")
 
 def test_calculate_total_with_discount():
     customer2 = Customer(customer_id=2, name="Lệ Anh")
