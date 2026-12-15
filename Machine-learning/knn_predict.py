@@ -6,8 +6,6 @@ def euclidean_distance(a, b):
     d = math.sqrt(total)
     return d
 
-X = [(1, 5), (2, 4), (4, 7), (5, 6), (3, 6)]
-y = ["Rớt", "Rớt", "Đậu", "Đậu", "Đậu"]
 def knn_predict(X, y, P, k):
     distance = []
     for point, label in zip(X, y):
@@ -25,6 +23,8 @@ def knn_predict(X, y, P, k):
     else:
         return "Đậu"
 
+X = [(1, 5), (2, 4), (4, 7), (5, 6), (3, 6)]
+y = ["Rớt", "Rớt", "Đậu", "Đậu", "Đậu"]
 print(knn_predict(X, y, (3, 5), 1))   
 print(knn_predict(X, y, (3, 5), 3))   
 print(knn_predict(X, y, (2, 6), 3))   
