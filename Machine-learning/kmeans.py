@@ -47,6 +47,6 @@ def kmeans(X, init_centroids, max_iter=100):
     return centroids, labels
 
 X = [(1,1), (2,1), (1,2), (5,4), (6,5), (5,5)]
-centroids, labels = kmeans(X, [(1,1), (100,100)])
+centroids, labels = kmeans(X, [(1,1), (2,1)])
 print(centroids)
 print(labels)
